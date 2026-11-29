@@ -32,7 +32,7 @@ checksums           ${typerelay_tag}.tar.gz \
                     size    4481001
 
 # The workspace also holds the desktop engine; build and install only the TUI.
-build.cmd           {${cargo.bin} build -p typerelay-client --bin typerelay-tui}
+build.args-append   -p typerelay-client --bin typerelay-tui
 
 destroot {
     xinstall -m 0755 ${worksrcpath}/target/[cargo.rust_platform]/release/typerelay-tui \
