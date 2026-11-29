@@ -11,6 +11,7 @@ revision            0
 set typerelay_tag   202611291
 master_sites        https://github.com/typerelay/typerelay/archive/refs/tags/
 distname            typerelay-${typerelay_tag}
+distfiles           ${typerelay_tag}.tar.gz
 
 categories          editors
 license             AGPL-3
@@ -25,7 +26,7 @@ long_description    typerelay-tui is the offline terminal editor for TypeRelay. 
 
 homepage            https://typerelay.com/
 
-checksums           ${distname}${extract.suffix} \
+checksums           ${typerelay_tag}.tar.gz \
                     rmd160  456ffe29ddf824c46dd0402759437fda2d1e1e63 \
                     sha256  2340906c2e1735c505db1a3b816ad02e9717888e472a9e2a92e285f07cdb6a78 \
                     size    4481001
