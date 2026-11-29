@@ -29,6 +29,7 @@ Then install ports as usual, for example:
 ```sh
 sudo port install zensical
 sudo port install snapclient
+sudo port install typerelay-tui
 ```
 
 ## Ports
@@ -36,6 +37,7 @@ sudo port install snapclient
 | Port | Version | Description |
 | --- | --- | --- |
 | `audio/snapclient` | 0.35.0 | Snapcast multiroom audio client (CoreAudio, Avahi, SSL) |
+| `editors/typerelay-tui` | 1.4.5 | TypeRelay snippet library terminal editor (TUI only) |
 | `net/xpra` | 6.4.4 | Xpra CLI tools without GTK/GUI dependencies |
 | `python/py-zeroconf` | 0.154.0 | Pure-Python mDNS/DNS-SD (subports for Python 3.11–3.14) |
 | `python/py-zensical-ui` | 0.0.43 | Templates and browser assets for Zensical (Python 3.11–3.14) |
@@ -61,6 +63,11 @@ sudo port install snapclient
 - **`monkeysphere` uses `gnupg2`** instead of the EOL `gnupg1` dependency.
 - **`manpageblog-mk`** installs the same upstream script as `manpageblog`, but
   under the port name `manpageblog-mk`, so both variants can coexist.
+- **`typerelay-tui` tracks a date tag.** Upstream tags releases as
+  `202611291` while the package reports version 1.4.5, and publishes no GitHub
+  release entries. The port builds only the `typerelay-tui` binary from the
+  Rust workspace; the desktop engine, panel and expansion service are not
+  included.
 - Excluded duplicates of the official tree: `finance/pta`, `editors/vis`,
   `mail/neomutt`, `python/py-netifaces` (deprecated upstream, Python ≤ 3.11
   only) and `python/py-uvloop` (official port supports Python 3.13/3.14).
@@ -75,9 +82,12 @@ port checksum <port>
 port livecheck <port>
 ```
 
-Current status: `port lint --nitpick` reports **0 errors and 0 warnings** for
-every port, and all distfile checksums were verified against the live upstream
-URLs.
+Current status: `port lint --nitpick` reports **0 errors** for every port, and the
+upstream tarball checksums were verified against the live URLs. The Cargo-based
+`typerelay-tui` port reports one *missing recommended checksum type* warning per
+crate, because `cargo.crates` carries only the upstream sha256; it also warns
+that the crate version `1.4.5` matches `${version}`. Both are expected for Rust
+ports.
 
 ## Related
 
