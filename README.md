@@ -39,7 +39,7 @@ sudo port install trelay
 | --- | --- | --- |
 | `audio/snapclient` | 0.35.0 | Snapcast multiroom audio client (CoreAudio, Avahi, SSL) |
 | `editors/typerelay-tui` | 1.4.5 | TypeRelay snippet library terminal editor (TUI only) |
-| `editors/trelay` | 0.1.0 | Portable TypeRelay CLI: expansion and protocol 6 sync |
+| `editors/trelay` | 0.2.0 | Portable TypeRelay CLI: expansion, daemon mode and protocol 6 sync |
 | `net/xpra` | 6.4.4 | Xpra CLI tools without GTK/GUI dependencies |
 | `python/py-zeroconf` | 0.154.0 | Pure-Python mDNS/DNS-SD (subports for Python 3.11–3.14) |
 | `python/py-zensical-ui` | 0.0.43 | Templates and browser assets for Zensical (Python 3.11–3.14) |
@@ -74,7 +74,8 @@ sudo port install trelay
   libraries and reuses the upstream AGPL storage and sync crates, pinned to tag
   `202611291`. The port fetches both tarballs and copies the upstream tree into
   `upstream/` before building. Global keyboard expansion is macOS/Windows only;
-  BSD and Linux use `trelay filter`.
+  BSD and Linux use `trelay filter`. The port also installs the macOS
+  LaunchAgent template in `${prefix}/share/trelay`.
 - Excluded duplicates of the official tree: `finance/pta`, `editors/vis`,
   `mail/neomutt`, `python/py-netifaces` (deprecated upstream, Python ≤ 3.11
   only) and `python/py-uvloop` (official port supports Python 3.13/3.14).

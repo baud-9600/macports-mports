@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           github 1.0
 PortGroup           cargo 1.0
 
-github.setup        baud-9600 trelay 0.1.0 v
+github.setup        baud-9600 trelay 0.2.0 v
 github.tarball_from archive
 revision            0
 
@@ -29,9 +29,9 @@ long_description    trelay is an unofficial TypeRelay client. It reads the same 
 homepage            https://github.com/baud-9600/trelay
 
 checksums           ${distname}${extract.suffix} \
-                    rmd160  0aa07e9dc1632224c8ac3fc80a2fad5d0480d47c \
-                    sha256  db2dfd0ac8ada83ae96e84270c85a835a662501122fccb6f19f0460faaf0ab91 \
-                    size    52665 \
+                    rmd160  e6fc19d18c9ce0ed573a5516dcf580392afeb03c \
+                    sha256  29f927b3c8140183931551f07e910047f7c810be7134a5869b227144aa344a5d \
+                    size    59131 \
                     ${typerelay_tag}.tar.gz \
                     rmd160  456ffe29ddf824c46dd0402759437fda2d1e1e63 \
                     sha256  2340906c2e1735c505db1a3b816ad02e9717888e472a9e2a92e285f07cdb6a78 \
@@ -51,12 +51,26 @@ destroot {
         ${destroot}${prefix}/share/doc/trelay/README.md
     xinstall -m 0644 ${worksrcpath}/LICENSE \
         ${destroot}${prefix}/share/doc/trelay/LICENSE
+    xinstall -d ${destroot}${prefix}/share/trelay
+    xinstall -m 0644 ${filespath}/de.asdfghasdfgh.trelay.plist \
+        ${destroot}${prefix}/share/trelay/
+    reinplace "s|@PREFIX@|${prefix}|g" \
+        ${destroot}${prefix}/share/trelay/de.asdfghasdfgh.trelay.plist
 }
 
 notes "
 trelay reuses the terminal that runs it for macOS permissions.
 Run 'trelay doctor --open' and add that terminal to Accessibility and
 Input Monitoring before 'trelay run'. Sync needs a protocol 6 server.
+
+To start the background daemon at login:
+  mkdir -p ~/Library/LaunchAgents
+  cp ${prefix}/share/trelay/de.asdfghasdfgh.trelay.plist ~/Library/LaunchAgents/
+  launchctl bootstrap gui/\$(id -u) ~/Library/LaunchAgents/de.asdfghasdfgh.trelay.plist
+
+Grant ${prefix}/bin/trelay Accessibility and Input Monitoring for the
+launchd daemon. Stop it with:
+  launchctl bootout gui/\$(id -u)/de.asdfghasdfgh.trelay
 "
 
 cargo.crates \
