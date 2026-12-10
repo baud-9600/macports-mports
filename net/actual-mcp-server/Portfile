@@ -1,0 +1,52 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+
+name                actual-mcp-server
+version             0.42.1
+categories          net
+license             MIT
+maintainers         {asdfghasdfgh.de:mk @baud-9600} openmaintainer
+
+description         MCP server for Actual Budget
+long_description    {Exposes a self-hosted Actual Budget server to MCP clients
+                     such as Claude Desktop or Claude Code. It reads accounts,
+                     transactions, budgets and reports; writes only when started
+                     with --enable-write.}
+
+homepage            https://github.com/agigante80/actual-mcp-server
+master_sites        https://registry.npmjs.org/actual-mcp-server/-/
+distname            actual-mcp-server-${version}
+extract.suffix      .tgz
+worksrcdir          package
+
+checksums           rmd160  b9dd131fc8a0e2971ab6d8e22e7cea48793cd089 \
+                    sha256  a205605e97b16cf69dd59d105a95f05b0519f3d4cb2f0db3c3cff829646d5d0b \
+                    size    510693
+
+# The tarball ships the compiled dist/, so only the runtime dependencies are
+# fetched here; npm resolves them from the package-lock-free dependency list.
+depends_build       port:npm11
+depends_run         port:nodejs22
+
+use_configure       no
+
+build {
+    system -W ${worksrcpath} "${prefix}/bin/npm install --omit=dev --no-audit --no-fund"
+}
+
+destroot {
+    set libexec ${destroot}${prefix}/libexec/actual-mcp-server
+    xinstall -d ${libexec}
+    foreach entry {bin dist package.json node_modules} {
+        copy ${worksrcpath}/${entry} ${libexec}
+    }
+
+    xinstall -d ${destroot}${prefix}/bin
+    set wrapper ${destroot}${prefix}/bin/actual-mcp-server
+    set fd [open ${wrapper} w]
+    puts ${fd} "#!/bin/sh"
+    puts ${fd} "exec ${prefix}/bin/node ${prefix}/libexec/actual-mcp-server/bin/actual-mcp-server.js \"\$@\""
+    close ${fd}
+    file attributes ${wrapper} -permissions 0755
+}

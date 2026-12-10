@@ -40,6 +40,7 @@ sudo port install trelay
 | `audio/snapclient` | 0.35.0 | Snapcast multiroom audio client (CoreAudio, Avahi, SSL) |
 | `editors/typerelay-tui` | 1.4.5 | TypeRelay snippet library terminal editor (TUI only) |
 | `editors/trelay` | 0.2.0 | Portable TypeRelay CLI: expansion, daemon mode and protocol 6 sync |
+| `net/actual-mcp-server` | 0.42.1 | MCP server for a self-hosted Actual Budget (read-only unless `--enable-write`) |
 | `net/xpra` | 6.4.4 | Xpra CLI tools without GTK/GUI dependencies |
 | `python/py-zeroconf` | 0.154.0 | Pure-Python mDNS/DNS-SD (subports for Python 3.11–3.14) |
 | `python/py-zensical-ui` | 0.0.43 | Templates and browser assets for Zensical (Python 3.11–3.14) |
