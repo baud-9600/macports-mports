@@ -41,6 +41,7 @@ sudo port install trelay
 | `editors/typerelay-tui` | 1.4.5 | TypeRelay snippet library terminal editor (TUI only) |
 | `editors/trelay` | 0.2.0 | Portable TypeRelay CLI: expansion, daemon mode and protocol 6 sync |
 | `net/actual-mcp-server` | 0.42.1 | MCP server for a self-hosted Actual Budget (read-only unless `--enable-write`) |
+| `net/staan-mcp` | 1.0.1 | MCP server for Staan web search and grounded answers (stdio bundle) |
 | `net/xpra` | 6.4.4 | Xpra CLI tools without GTK/GUI dependencies |
 | `python/py-zeroconf` | 0.154.0 | Pure-Python mDNS/DNS-SD (subports for Python 3.11–3.14) |
 | `python/py-zensical-ui` | 0.0.43 | Templates and browser assets for Zensical (Python 3.11–3.14) |
@@ -58,6 +59,11 @@ sudo port install trelay
 - **`zensical` uses the stdlib `tomllib`.** Upstream imports the `tomli`
   backport even though it requires Python ≥ 3.11; MacPorts only ships a
   `py36-tomli` subport, so the port patches the import.
+- **`staan-mcp` ships the stdio-only release bundle.** Upstream's Python
+  package needs `mcp>=2.3`, while the official MacPorts `py-mcp` is 1.28.1 and
+  `py-mcp-server-ssh` depends on it. The port installs the stdlib-only
+  `staan-mcp-stdio.pyz` from the v1.0.1 release and wraps it with `python313`;
+  HTTP transports and the OAuth gate are not included.
 - **`py-zeroconf` requires Python ≥ 3.11** since version 0.154.0.
 - **`xpra` is pinned to 6.4.4.** Upstream 7.0 is available, but the port's
   build flags and `setup.py` patches target the 6.4.x tree.

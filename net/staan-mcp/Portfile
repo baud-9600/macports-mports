@@ -1,0 +1,62 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+
+name                staan-mcp
+version             1.0.1
+revision            0
+categories          net
+license             MIT
+maintainers         nomaintainer
+
+description         MCP server for Staan web search and grounded answers
+long_description    Staan-MCP exposes the European Staan search API as a \
+                    Model Context Protocol server with web_search and answer \
+                    tools. This port installs the upstream stdio-only \
+                    single-file bundle, which uses only the Python standard \
+                    library and needs Python 3.11 or newer.
+
+homepage            https://github.com/MarcinWolnyEU/Staan-MCP
+master_sites        https://github.com/MarcinWolnyEU/Staan-MCP/releases/download/v${version}/
+distfiles           staan-mcp-stdio.pyz
+
+checksums           rmd160  ff1b6f4edf70c5aed3711b0f53e4e7bf4849f6e9 \
+                    sha256  51938cbfa0d40dfc9b514b7ddd6ee756e7d4783e6dbc1fd557dd9eded91ec7e1 \
+                    size    130327
+
+depends_run         port:python313
+
+use_configure       no
+extract {}
+build {}
+
+destroot {
+    xinstall -d ${destroot}${prefix}/libexec/staan-mcp
+    xinstall -m 0644 ${distpath}/staan-mcp-stdio.pyz \
+        ${destroot}${prefix}/libexec/staan-mcp/
+    xinstall -d ${destroot}${prefix}/bin
+    xinstall -m 0755 ${filespath}/staan-mcp.in \
+        ${destroot}${prefix}/bin/staan-mcp
+    reinplace "s|@PREFIX@|${prefix}|g" \
+        ${destroot}${prefix}/bin/staan-mcp
+}
+
+notes "
+staan-mcp serves MCP over stdio. Set STAAN_API_KEY in the client
+environment, for example in ~/.config/opencode/opencode.jsonc:
+
+  \"staan\": {
+    \"type\": \"local\",
+    \"command\": \[\"${prefix}/bin/staan-mcp\"\],
+    \"environment\": { \"STAAN_API_KEY\": \"<your-staan-api-key>\" },
+    \"enabled\": true
+  }
+
+The installed bundle is stdio-only; HTTP transports need the Python
+package (uvx staan-mcp) because MacPorts py-mcp is older than the
+mcp>=2.3 required upstream.
+"
+
+livecheck.type      regex
+livecheck.url       https://api.github.com/repos/MarcinWolnyEU/Staan-MCP/releases/latest
+livecheck.regex     {"tag_name": "v(\d+(?:\.\d+)*)"}
