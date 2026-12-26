@@ -1,5 +1,6 @@
 # MacPorts port overlay
 
+[![Open Weights Endorsed](https://kongeskog.github.io/boycott-claude/badges/open-weights-endorsed.svg)](https://kongeskog.github.io/boycott-claude/) [![Built Without Claude](https://kongeskog.github.io/boycott-claude/badges/no-claude.svg)](https://kongeskog.github.io/boycott-claude/)
 A small, hand-maintained [MacPorts](https://www.macports.org/) port overlay.
 
 The overlay contains only ports that are not already available in the official
