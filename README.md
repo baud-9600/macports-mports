@@ -52,6 +52,7 @@ sudo port install trelay
 | `www/manpageblog` | 1.9 | Static site generator with a man-page layout |
 | `www/manpageblog-mk` | 1.9 | Local variant of `manpageblog` with its own port name |
 | `www/zensical` | 0.1.3 | Modern static site generator by the Material for MkDocs authors |
+| `www/zensical-mk` | 0.1.3 | Local fork of `zensical` with rsync deployment |
 
 ## Notes
 
@@ -74,6 +75,10 @@ sudo port install trelay
 - **`monkeysphere` uses `gnupg2`** instead of the EOL `gnupg1` dependency.
 - **`manpageblog-mk`** installs the same upstream script as `manpageblog`, but
   under the port name `manpageblog-mk`, so both variants can coexist.
+- **`zensical-mk`** is a local fork of `zensical` 0.1.3 from
+  `baud-9600/zensical` branch `mk` adding rsync deployment via the
+  `project.deploy` table. It conflicts with `zensical` because both install
+  the `zensical` command.
 - **`typerelay-tui` tracks a date tag.** Upstream tags releases as
   `202611291` while the package reports version 1.4.5, and publishes no GitHub
   release entries. The port builds only the `typerelay-tui` binary from the

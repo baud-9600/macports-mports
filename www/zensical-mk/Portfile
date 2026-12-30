@@ -1,0 +1,51 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           python 1.0
+
+github.setup        baud-9600 zensical 0.1.3
+git.branch          mk
+name                zensical-mk
+revision            0
+github.tarball_from archive
+
+categories          www
+license             MIT
+maintainers         nomaintainer
+
+description         Modern static site generator (mk fork with rsync deployment)
+long_description    {*}${description}. Zensical builds documentation sites \
+                    from Markdown with a Rust core and Python interface. \
+                    This fork adds an optional project.deploy table that \
+                    uploads the built site with rsync after a successful build.
+
+homepage            https://github.com/baud-9600/zensical
+
+checksums           rmd160  787f2401495e5afd3286718915f68f4d8963600c \
+                    sha256  f19cd2ff50e483b58408ac2cc26abcdfc40a68cbdbaa98bffa57def4fba8808a \
+                    size    1901534
+
+conflicts           zensical
+
+python.default_version  313
+python.pep517_backend   maturin
+
+depends_lib-append  port:py${python.version}-click \
+                    port:py${python.version}-jinja2 \
+                    port:py${python.version}-markdown \
+                    port:py${python.version}-pathspec \
+                    port:py${python.version}-pygments \
+                    port:py${python.version}-pymdown-extensions \
+                    port:py${python.version}-yaml \
+                    port:py${python.version}-zensical-ui
+
+# Upstream unconditionally imports the tomli backport, but declares
+# requires-python >= 3.11 where tomllib is part of the standard library.
+# MacPorts only provides a py36-tomli subport, so use tomllib instead.
+post-patch {
+    reinplace "s|from tomli import load as toml_load|from tomllib import load as toml_load|" \
+        ${worksrcpath}/python/zensical/config.py
+}
+
+livecheck.type      none
