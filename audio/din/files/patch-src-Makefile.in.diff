@@ -1,0 +1,31 @@
+Use the macOS strip option and let configure provide the linker flags.
+
+--- src/Makefile.in.orig
++++ src/Makefile.in
+@@ -299,7 +299,7 @@
+ INSTALL_STRIP_PROGRAM = @INSTALL_STRIP_PROGRAM@
+ LDFLAGS = @LDFLAGS@
+ LIBOBJS = @LIBOBJS@
+-LIBS = @LIBS@ -ltcl8.6 -lSDL -lGL -lpthread -lrt -lasound
++LIBS = @LIBS@
+ LTLIBOBJS = @LTLIBOBJS@
+ MAKEINFO = @MAKEINFO@
+ MKDIR_P = @MKDIR_P@
+@@ -395,7 +395,7 @@
+ am__v_CXXLD_0 = @printf "  $(C_GRN)LINK    $(C_RST) %s\n" "$@";
+ 
+ #dinincludedir = $(pkgsrcdir)
+-AM_CXXFLAGS = -std=c++03 -ffast-math -Wall -I /usr/include/tcl8.6 -D_THREAD_SAFE -DHAVE_OPENGL -D__LICENSED__ -D__SVG__ -D__GPL20__ -DPREFIX=\"@prefix@\" -Wno-overloaded-virtual -Wno-empty-body
++AM_CXXFLAGS = -std=c++03 -ffast-math -Wall -D_THREAD_SAFE -DHAVE_OPENGL -D__LICENSED__ -D__SVG__ -D__GPL20__ -DPREFIX=\"@prefix@\" -Wno-overloaded-virtual -Wno-empty-body
+ din_SOURCES = alarm.cc arrow_button.cc audio.cc authors_note.cc \
+ 	autoflip.cc autopause.cc autorotator.cc ball.cc ball_ops.cc \
+ 	basic_editor.cc beat2value.cc binaural_drone.cc \
+@@ -1161,7 +1161,7 @@
+ # 3. AGGRESSIVE STRIPPING HOOK (FIXED FOR WINDOWS)
+ # $(EXEEXT) ensures it finds 'din' on Linux and 'din.exe' on Windows
+ all-local: din$(EXEEXT)
+-	@strip --strip-all din$(EXEEXT)
++	@strip -x din$(EXEEXT)
+ 	@printf "  $(C_CYN)STRIP   $(C_RST) %-20s\n" "din$(EXEEXT)"
+ 
+ # Tell versions [3.59,3.63) of GNU make to not export all variables.

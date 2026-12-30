@@ -39,6 +39,7 @@ sudo port install trelay
 
 | Port | Version | Description |
 | --- | --- | --- |
+| `audio/din` | 66.2 | DIN Is Noise sound synthesizer (CoreAudio, Tcl, SDL) |
 | `audio/snapclient` | 0.35.0 | Snapcast multiroom audio client (CoreAudio, Avahi, SSL) |
 | `editors/typerelay-tui` | 1.4.5 | TypeRelay snippet library terminal editor (TUI only) |
 | `editors/trelay` | 0.2.0 | Portable TypeRelay CLI: expansion, daemon mode and protocol 6 sync |

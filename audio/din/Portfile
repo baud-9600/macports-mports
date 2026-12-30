@@ -1,0 +1,43 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+
+name                din
+version             66.2
+categories          audio
+license             GPL-2
+maintainers         nomaintainer
+
+description         Open source cross-platform sound synthesizer
+long_description    DIN Is Noise is a program for making sound, music and \
+                    noise. Use bezier curves to edit waveforms, envelopes, \
+                    modulators and FX components, use the keyboard (computer \
+                    and MIDI) to trigger notes, drive drones and make binaural \
+                    beats, and script it through Tcl.
+
+homepage            https://dinisnoise.org/
+master_sites        https://dinisnoise.org/files/
+
+checksums           rmd160  3d47eab5d55c742405c9b758218b98497556f274 \
+                    sha256  cb8715c7d43e83db2eb0e67f9597b1bca558c366e73bbebf60cb5615516b246d \
+                    size    3719969
+
+patchfiles          patch-src-Makefile.am.diff \
+                    patch-src-Makefile.in.diff
+
+depends_lib         port:libsdl \
+                    port:tcl
+
+configure.cppflags-append   -I${prefix}/include/tcl8.6
+# Upstream's C++03 code uses register, which C++17 and later reject; clang on
+# current macOS needs C++20 to parse it, as in pkgsrc's Darwin build.
+configure.cxxflags-append   -std=c++20 -Wno-register -D__MACOSX_CORE__
+configure.libs              -ltcl8.6 -lSDLmain -lSDL -framework Cocoa \
+                            -framework OpenGL -lpthread \
+                            -framework CoreMIDI -framework CoreAudio \
+                            -framework CoreFoundation
+
+notes "
+Upstream's README asks that macOS binaries of DIN Is Noise not be distributed.
+Build this port for local use only.
+"

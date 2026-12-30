@@ -1,0 +1,22 @@
+Use the macOS strip option and let configure provide the linker flags.
+
+--- src/Makefile.am.orig
++++ src/Makefile.am
+@@ -29,14 +29,14 @@
+ # 3. AGGRESSIVE STRIPPING HOOK (FIXED FOR WINDOWS)
+ # $(EXEEXT) ensures it finds 'din' on Linux and 'din.exe' on Windows
+ all-local: din$(EXEEXT)
+-	@strip --strip-all din$(EXEEXT)
++	@strip -x din$(EXEEXT)
+ 	@printf "  $(C_CYN)STRIP   $(C_RST) %-20s\n" "din$(EXEEXT)"
+ 
+ #dinincludedir = $(pkgsrcdir)
+ 
+-AM_CXXFLAGS = -std=c++03 -ffast-math -Wall -I /usr/include/tcl8.6 -D_THREAD_SAFE -DHAVE_OPENGL -D__LICENSED__ -D__SVG__ -D__GPL20__ -DPREFIX=\"@prefix@\" -Wno-overloaded-virtual -Wno-empty-body
++AM_CXXFLAGS = -std=c++03 -ffast-math -Wall -D_THREAD_SAFE -DHAVE_OPENGL -D__LICENSED__ -D__SVG__ -D__GPL20__ -DPREFIX=\"@prefix@\" -Wno-overloaded-virtual -Wno-empty-body
+ 
+-LIBS += -ltcl8.6 -lSDL -lGL -lpthread -lrt -lasound
++LIBS += @LIBS@
+ 
+ bin_PROGRAMS = din
+ 
