@@ -71,6 +71,9 @@ sudo port install trelay
   `staan-mcp-stdio.pyz` from the v1.0.1 release and wraps it with `python313`;
   HTTP transports and the OAuth gate are not included.
 - **`py-zeroconf` requires Python ≥ 3.11** since version 0.154.0.
+- **`py-mdit-py-plugins` duplicates the official 0.5.0 port.** The local copy
+  only relaxes `flit_core >=3.4,<4` to `<5` so it builds with the `flit_core`
+  currently installed by MacPorts.
 - **`xpra` is pinned to 6.4.4.** Upstream 7.0 is available, but the port's
   build flags and `setup.py` patches target the 6.4.x tree.
 - **`spm` has no tagged upstream releases.** The port fetches commit
