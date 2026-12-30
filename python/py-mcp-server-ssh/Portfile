@@ -1,0 +1,38 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           python 1.0
+
+name                py-mcp-server-ssh
+version             1.0.0
+revision            0
+categories-append   net
+license             MIT
+maintainers         mk
+description         SSH MCP server for remote command execution
+long_description    A Model Context Protocol server that exposes SSH \
+                    command execution as MCP tools, so agents can work on \
+                    remote hosts without interactive shell access.
+
+homepage            https://github.com/mytsx/mcp-servers
+master_sites        pypi:m/mcp-server-ssh/
+
+distname            mcp_server_ssh-${version}
+
+checksums           rmd160  593a07c95ba96d992697d90ef9f91338790f4133 \
+                    sha256  9cf79662710fef83bd132549a70aef3ab3281d93126c4ee0258033bb6b94a6e9 \
+                    size    18077
+
+python.versions     313
+python.pep517_backend setuptools
+
+if {${name} ne ${subport}} {
+    depends_run     port:py${python.version}-mcp \
+                    port:py${python.version}-paramiko \
+                    port:py${python.version}-python-dotenv
+
+    livecheck.type  none
+}
+
+livecheck.type      pypi
+livecheck.name      mcp-server-ssh

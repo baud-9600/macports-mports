@@ -46,6 +46,8 @@ sudo port install trelay
 | `net/actual-mcp-server` | 0.42.1 | MCP server for a self-hosted Actual Budget (read-only unless `--enable-write`) |
 | `net/staan-mcp` | 1.0.1 | MCP server for Staan web search and grounded answers (stdio bundle) |
 | `net/xpra` | 6.4.4 | Xpra CLI tools without GTK/GUI dependencies |
+| `python/py-mdit-py-plugins` | 0.5.0 | Core plugins for markdown-it-py (Python 3.10–3.14) |
+| `python/py-mcp-server-ssh` | 1.0.0 | SSH MCP server for remote command execution (Python 3.13) |
 | `python/py-zeroconf` | 0.154.0 | Pure-Python mDNS/DNS-SD (subports for Python 3.11–3.14) |
 | `python/py-zensical-ui` | 0.0.43 | Templates and browser assets for Zensical (Python 3.11–3.14) |
 | `security/monkeysphere` | 0.44 | OpenPGP web of trust for SSH host/user keys |
