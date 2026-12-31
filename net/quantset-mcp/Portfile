@@ -1,0 +1,52 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+
+name                quantset-mcp
+version             0.1.12
+revision            0
+
+categories          net
+license             MIT
+maintainers         nomaintainer
+
+description         QuantSet MCP server
+long_description    Local stdio MCP server that relays the QuantSet API \
+                    tools to AI agents. It uses the remote QuantSet MCP \
+                    endpoint and QUANTSET_API_KEY, or the public sandbox \
+                    key when unset.
+
+homepage            https://github.com/quantset/quantset-js
+master_sites        https://registry.npmjs.org/@quantset/mcp/-/
+distname            mcp-${version}
+extract.suffix      .tgz
+worksrcdir          package
+
+checksums           rmd160  aec543a18ae673c54638bd78888de252c126cd99 \
+                    sha256  af7b9ebfc6d02e7f3f6fcfb8fc68b2dc2136c797b7c166f331206184d864723e \
+                    size    4674
+
+depends_build       port:npm11
+depends_run         port:nodejs22
+
+use_configure       no
+
+build.cmd           ${prefix}/bin/npm
+build.args          install --omit=dev --no-audit --no-fund
+
+destroot {
+    set target ${destroot}${prefix}/lib/node_modules/@quantset/mcp
+    xinstall -d ${target}
+    copy ${worksrcpath}/cli.js ${target}/
+    copy ${worksrcpath}/package.json ${target}/
+    copy ${worksrcpath}/node_modules ${target}/node_modules
+    xinstall -d ${destroot}${prefix}/bin
+    set wrapper ${destroot}${prefix}/bin/quantset-mcp
+    set fd [open ${wrapper} w]
+    puts ${fd} "#!/bin/sh"
+    puts ${fd} "exec ${prefix}/bin/node ${prefix}/lib/node_modules/@quantset/mcp/cli.js \"\$@\""
+    close ${fd}
+    file attributes ${wrapper} -permissions 0755
+}
+
+livecheck.type      none
